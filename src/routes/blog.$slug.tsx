@@ -48,7 +48,7 @@ function InsightPage() {
         <p className="mt-10 text-xs font-semibold uppercase tracking-wide text-brand-blue">
           {insight.category} <span className="px-2 text-brand-orange">/</span> {insight.readTime}
         </p>
-        <h1 className="type-display mt-4 text-4xl leading-tight text-brand-navy sm:text-5xl">
+        <h1 className="type-display mt-4 text-[26px] leading-tight text-brand-navy sm:text-[32px] lg:text-[44px]">
           {insight.title}
         </h1>
         <p className="mt-6 border-b border-line pb-8 text-lg leading-8 text-ink-soft">

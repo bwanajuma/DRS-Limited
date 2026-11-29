@@ -12,7 +12,7 @@ import {
   SheetTitle,
   SheetTrigger,
 } from "@/components/ui/sheet";
-import { company, navigation } from "@/lib/company-content";
+import { company, companyEmailHref, navigation } from "@/lib/company-content";
 import logo from "@/assets/drs-logo.jpg";
 
 export function SiteHeader() {
@@ -29,19 +29,17 @@ export function SiteHeader() {
   }, []);
 
   return (
-    <header
-      className={`sticky top-0 z-40 border-b font-milly-abrams transition-all duration-300 ${
-        scrolled
-          ? "border-on-brand/20 bg-brand-navy text-on-brand shadow-md"
-          : "border-transparent bg-transparent text-brand-navy"
-      }`}
-    >
+    <header className="sticky top-0 z-40 border-b border-on-brand/20 bg-brand-navy font-sans text-on-brand shadow-md transition-all duration-300">
       <div
-        className={`mx-auto flex max-w-7xl items-center justify-between gap-5 px-5 transition-[height] duration-300 sm:px-8 lg:px-12 ${
+        className={`mx-auto flex max-w-7xl items-center justify-between gap-2 px-5 transition-[height] duration-300 sm:gap-5 sm:px-8 lg:px-12 ${
           scrolled ? "h-14" : "h-[4.5rem]"
         }`}
       >
-        <Link to="/" aria-label="DRS home" className="flex shrink-0 items-center gap-3">
+        <Link
+          to="/"
+          aria-label="DRS home"
+          className="flex min-w-0 shrink-0 items-center gap-2 sm:gap-3"
+        >
           <img
             src={logo}
             alt=""
@@ -51,15 +49,8 @@ export function SiteHeader() {
               scrolled ? "h-8" : "h-[2.4rem]"
             }`}
           />
-          <span
-            className={`hidden border-l pl-3 text-sm font-semibold leading-tight sm:block ${
-              scrolled ? "border-on-brand/30 text-on-brand" : "border-brand-navy/30 text-brand-navy"
-            }`}
-          >
-            Diverse Resilience
-            <span className={`mt-0.5 block text-xs font-medium ${scrolled ? "text-on-brand/70" : "text-ink-soft"}`}>
-              Systems Limited
-            </span>
+          <span className="min-w-0 max-w-[10rem] break-words border-l border-on-brand/30 pl-3 text-sm font-bold leading-tight text-on-brand sm:max-w-none sm:text-base">
+            {company.name}
           </span>
         </Link>
 
@@ -71,14 +62,8 @@ export function SiteHeader() {
                 key={item.to}
                 to={item.to}
                 aria-current={active ? "page" : undefined}
-                className={`relative px-3 py-2 text-[0.81rem] font-semibold transition-colors ${
-                  active
-                    ? scrolled
-                      ? "text-brand-orange"
-                      : "text-brand-blue"
-                    : scrolled
-                      ? "text-on-brand/80 hover:text-on-brand"
-                      : "text-brand-navy/80 hover:text-brand-navy"
+                className={`relative px-3 py-2 text-sm font-bold transition-colors ${
+                  active ? "text-brand-orange" : "text-on-brand/80 hover:text-on-brand"
                 }`}
               >
                 {item.label}
@@ -92,7 +77,7 @@ export function SiteHeader() {
           <Button
             asChild
             size="sm"
-            className="hidden gap-2 bg-brand-orange font-semibold text-brand-navy hover:bg-brand-orange/90 sm:inline-flex"
+            className="hidden gap-2 bg-brand-orange font-bold text-brand-navy hover:bg-brand-orange/90 sm:inline-flex"
           >
             <Link to="/contact">
               Let’s talk <ArrowUpRight aria-hidden="true" />
@@ -104,17 +89,13 @@ export function SiteHeader() {
               <Button
                 variant="ghost"
                 size="icon"
-                className={`xl:hidden ${
-                  scrolled
-                    ? "text-on-brand hover:bg-on-brand/10 hover:text-on-brand"
-                    : "text-brand-navy hover:bg-brand-navy/10 hover:text-brand-navy"
-                }`}
+                className="xl:hidden text-on-brand hover:bg-on-brand/10 hover:text-on-brand"
                 aria-label="Open navigation"
               >
                 {menuOpen ? <X /> : <Menu />}
               </Button>
             </SheetTrigger>
-            <SheetContent side="right" className="flex w-[min(86vw,24rem)] flex-col border-line bg-background">
+            <SheetContent side="right" className="flex w-[min(86vw,24rem)] flex-col border-line bg-background font-sans">
               <SheetHeader className="border-b border-line pb-5 text-left">
                 <div className="flex items-center gap-3">
                   <img src={logo} alt="" width={56} height={38} className="h-[2.35rem] w-14 object-contain" />
@@ -133,7 +114,7 @@ export function SiteHeader() {
                         to={item.to}
                         aria-current={active ? "page" : undefined}
                         onClick={() => setMenuOpen(false)}
-                        className={`flex items-center justify-between border-b border-line py-4 font-semibold ${
+                        className={`flex items-center justify-between border-b border-line py-4 font-bold ${
                           active ? "text-brand-blue" : "text-brand-navy"
                         }`}
                       >
@@ -202,7 +183,10 @@ export function SiteFooter() {
             <a href={`tel:${company.telephone}`} className="mt-3 flex items-center gap-2 text-sm text-on-brand/80 hover:text-on-brand">
               <Phone aria-hidden="true" className="size-4 text-brand-green" />{company.displayTelephone}
             </a>
-            <a href={`mailto:${company.email}`} className="mt-3 inline-flex items-center gap-2 break-all text-sm text-on-brand/80 hover:text-on-brand">
+            <a
+              href={companyEmailHref}
+              className="mt-3 inline-flex items-center gap-2 break-all text-sm text-on-brand/80 hover:text-on-brand"
+            >
               <ArrowUpRight aria-hidden="true" className="size-4 shrink-0 text-brand-green" />{company.email}
             </a>
           </div>

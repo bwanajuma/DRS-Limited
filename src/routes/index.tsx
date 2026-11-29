@@ -4,18 +4,13 @@ import {
   ArrowRight,
   ArrowLeft,
   ArrowUpRight,
-  Award,
   BarChart3,
-  Handshake,
-  Lightbulb,
   Pause,
   Play,
   Briefcase,
   Leaf,
   Network,
-  RefreshCw,
   Route as RouteIcon,
-  ShieldCheck,
   Sprout,
   Sun,
   type LucideIcon,
@@ -24,7 +19,16 @@ import {
 import { Button } from "@/components/ui/button";
 import { ContactStrip, Eyebrow, SectionHeading } from "@/components/site/content-ui";
 import { SiteLayout } from "@/components/site/site-layout";
-import { company, deliveryStages, projects, services, team, values } from "@/lib/company-content";
+import {
+  company,
+  companyEmailHref,
+  deliveryStages,
+  projects,
+  services,
+  team,
+  values,
+} from "@/lib/company-content";
+import { valueIcons } from "@/lib/value-icons";
 import localImage from "@/assets/hero/local.jpeg";
 import vegetablesImage from "@/assets/hero/vegg.jpeg";
 import solutionsImage from "@/assets/hero/solutions.jpeg";
@@ -39,15 +43,6 @@ const serviceIcons = {
   sprout: Sprout,
   chart: BarChart3,
 } satisfies Record<(typeof services)[number]["icon"], LucideIcon>;
-
-const valueIcons = {
-  Integrity: ShieldCheck,
-  Innovation: Lightbulb,
-  Sustainability: Leaf,
-  Resilience: RefreshCw,
-  Partnership: Handshake,
-  Excellence: Award,
-} satisfies Record<(typeof values)[number]["name"], LucideIcon>;
 
 const heroSlides = [
   {
@@ -102,6 +97,35 @@ export const Route = createFileRoute("/")({
   component: Index,
 });
 
+function AnimatedCounter({ value }: { value: number }) {
+  const [count, setCount] = useState(0);
+
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      setCount(value);
+      return;
+    }
+
+    const duration = 1000;
+    const start = performance.now();
+    let frameId = 0;
+
+    const animate = (timestamp: number) => {
+      const progress = Math.min((timestamp - start) / duration, 1);
+      setCount(Math.round(value * (1 - Math.pow(1 - progress, 3))));
+
+      if (progress < 1) {
+        frameId = requestAnimationFrame(animate);
+      }
+    };
+
+    frameId = requestAnimationFrame(animate);
+    return () => cancelAnimationFrame(frameId);
+  }, [value]);
+
+  return <>{count}+</>;
+}
+
 function Index() {
   return (
     <SiteLayout>
@@ -109,7 +133,7 @@ function Index() {
         <section className="mx-auto grid max-w-7xl gap-10 px-5 pb-16 pt-12 sm:px-8 sm:pb-20 sm:pt-16 lg:grid-cols-[0.9fr_1.1fr] lg:items-center lg:gap-14 lg:px-12 lg:pb-24 lg:pt-20">
           <div className="max-w-2xl">
             <Eyebrow>{company.region}</Eyebrow>
-            <h1 className="type-display mt-6 text-5xl leading-[1.05] text-brand-navy sm:text-6xl lg:text-7xl">
+            <h1 className="type-display mt-6 text-[26px] leading-[1.05] text-brand-navy sm:text-[32px] lg:text-[44px]">
               Resilience in our toil.
             </h1>
             <p className="mt-6 max-w-xl text-base leading-7 text-ink-soft sm:text-lg sm:leading-8">
@@ -118,7 +142,7 @@ function Index() {
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <Button asChild size="lg" className="gap-2">
-                <a href={`mailto:${company.email}`}>
+                <a href={companyEmailHref}>
                   Start a conversation <ArrowUpRight aria-hidden="true" />
                 </a>
               </Button>
@@ -135,12 +159,14 @@ function Index() {
             </div>
             <div className="mt-10 flex flex-wrap gap-x-8 gap-y-4 border-t border-line pt-6">
               {[
-                { value: services.length, label: "Areas of expertise" },
-                { value: projects.length, label: "Selected engagements" },
-                { value: team.length, label: "Specialist team members" },
+                { value: 7, label: "Areas of expertise" },
+                { value: 6, label: "Selected engagements" },
+                { value: 11, label: "Specialist team members" },
               ].map((item) => (
                 <div key={item.label}>
-                  <p className="type-display text-2xl text-brand-navy">{item.value}</p>
+                  <p className="type-display font-milly-abrams text-2xl text-brand-navy">
+                    <AnimatedCounter value={item.value} />
+                  </p>
                   <p className="mt-1 text-xs text-ink-soft">{item.label}</p>
                 </div>
               ))}

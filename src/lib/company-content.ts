@@ -2,12 +2,19 @@ export const company = {
   shortName: "DRS",
   name: "Diverse Resilience Systems Limited",
   tagline: "Resilience in Our Toil.",
-  region: "Kenya · East Africa",
-  address: "P.O. Box 112–20600, Maralal, Kenya",
+  region: "East Africa",
+  address: "P.O BOX 11203 - 00100, Nairobi. Mirage Plaza, Off Mombasa Road.",
   telephone: "+254 748 721 560",
   displayTelephone: "0748 721 560",
-  email: "jerempalet@gmail.com",
+  email: "info@diverseresiliencesystems.co.ke",
 } as const;
+
+const emailSubject = encodeURIComponent("Enquiry about your services");
+const emailBody = encodeURIComponent(
+  `Hello ${company.name},\n\nI would like to learn more about your services.\n\nName:\nOrganization:\n`,
+);
+
+export const companyEmailHref = `mailto:${company.email}?subject=${emailSubject}&body=${emailBody}`;
 
 export const navigation = [
   { label: "Home", to: "/" },
@@ -170,6 +177,16 @@ export const team = [
       "An agricultural development specialist with more than 10 years of experience in Kenya’s arid and semi-arid lands.",
     experience:
       "Patrick’s work spans soil fertility, seed systems, conservation agriculture, irrigation, and integrated pest management. He has led World Bank-funded food-system resilience and emergency locust-response work in Samburu, including county monitoring, impact surveys, and farmer-group project appraisal.",
+  },
+  {
+    name: "Ianbob Okoth Juma",
+    initials: "IJ",
+    role: "Consultant · Digital Solutions, ICT & E-Mobility",
+    focus: "Digital transformation · Data analytics · E-mobility",
+    summary:
+      "A digital solutions professional with experience across web development, software quality assurance, data analytics and network operations.",
+    experience:
+      "At Spiro Kenya – Africa Smart Mobility Solutions Ltd, Ian supports asset assurance for energy operations, helping strengthen the systems behind Kenya's smart-mobility services (2025–present). At Peak and Dale Limited, he contributed web-development work (2025). At the Kenya Trade Network Agency (KENTRADE), he supported IT operations for Kenya's national trade network (2024). Earlier, at QED Solutions Limited, he gained hands-on experience in software quality assurance (2023).",
   },
 ] as const;
 

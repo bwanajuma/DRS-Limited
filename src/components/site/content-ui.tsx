@@ -26,7 +26,7 @@ export function PageIntro({
     <div className="grid gap-7 border-b border-line pb-9 md:grid-cols-[1fr_0.65fr] md:items-end md:gap-12">
       <div>
         <Eyebrow>{eyebrow}</Eyebrow>
-        <h1 className="type-display mt-5 max-w-3xl text-4xl leading-[1.08] text-brand-navy sm:text-5xl lg:text-6xl">
+        <h1 className="type-display mt-5 max-w-3xl text-[26px] leading-[1.08] text-brand-navy sm:text-[32px] lg:text-[44px]">
           {title}
         </h1>
       </div>
