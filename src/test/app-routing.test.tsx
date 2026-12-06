@@ -17,15 +17,24 @@ describe("App routing", () => {
 
   it.each([
     ["/about", "/about"],
-    ["/team", "/team"],
+    ["/about/team", "/about/team"],
+    ["/about/values", "/about/values"],
+    ["/about/approach", "/about/approach"],
     ["/projects", "/projects"],
     ["/testimonials", "/testimonials"],
     ["/blog", "/blog"],
     ["/blog/community-led-climate-resilience", "/blog/$slug"],
+    ["/services/climate-change-resilience", "/services/$slug"],
     ["/contact", "/contact"],
   ])("matches %s to its route", (path, routeId) => {
     const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
 
     expect(router.matchRoutes(path).at(-1)?.routeId).toBe(routeId);
+  });
+
+  it("does not keep a standalone team route", () => {
+    const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
+
+    expect(router.matchRoutes("/team").at(-1)?.routeId).not.toBe("/team");
   });
 });

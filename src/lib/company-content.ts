@@ -19,61 +19,194 @@ export const companyEmailHref = `mailto:${company.email}?subject=${emailSubject}
 export const navigation = [
   { label: "Home", to: "/" },
   { label: "About", to: "/about" },
-  { label: "Team", to: "/team" },
   { label: "Projects", to: "/projects" },
   { label: "Testimonials", to: "/testimonials" },
   { label: "Insights", to: "/blog" },
 ] as const;
 
+export const aboutPages = [
+  { label: "Who We Are", to: "/about" },
+  { label: "Our Team", to: "/about/team" },
+  { label: "Our Values", to: "/about/values" },
+  { label: "How We Work", to: "/about/approach" },
+] as const;
+
 export const services = [
   {
     number: "01",
+    slug: "climate-change-resilience",
     name: "Climate change & resilience",
     description:
       "Climate adaptation, risk assessment, community-led resilience, and climate finance support.",
+    detail:
+      "We help communities and institutions understand how climate pressures affect livelihoods, infrastructure, and local systems. The work connects local knowledge with risk evidence so adaptation priorities can be planned, delivered, and reviewed.",
+    capabilities: [
+      "Climate-risk, vulnerability, and resilience assessments",
+      "Community-led adaptation plans and locally prioritised actions",
+      "Climate-smart programme design and implementation support",
+      "Climate-finance readiness and project concept development",
+    ],
     icon: "sun",
   },
   {
     number: "02",
+    slug: "environmental-sustainability",
     name: "Environmental sustainability",
     description:
       "Natural resource stewardship, sustainable land and water management, and green enterprise.",
+    detail:
+      "We support responsible management of natural resources and practical approaches to environmental sustainability. Assessments and planning can help organisations identify risks, improve land and water stewardship, and connect conservation priorities with viable local livelihoods.",
+    capabilities: [
+      "Environmental and natural-resource assessments",
+      "Sustainable land, rangeland, and water-management planning",
+      "Community engagement on conservation priorities",
+      "Green-enterprise and nature-positive livelihood opportunities",
+    ],
     icon: "leaf",
   },
   {
     number: "03",
+    slug: "trade-facilitation-logistics",
     name: "Trade facilitation & logistics",
     description:
       "Process improvement, digital trade systems, supply-chain analysis, and market access.",
+    detail:
+      "We work with businesses and institutions to identify friction in trade processes and supply chains. Our advisory combines process analysis, stakeholder engagement, and digital trade experience to inform practical improvements and stronger market connections.",
+    capabilities: [
+      "Trade-process mapping and bottleneck analysis",
+      "Supply-chain, logistics, and market-access assessments",
+      "Digital trade systems and business-analysis support",
+      "Stakeholder coordination across trade processes",
+    ],
     icon: "network",
   },
   {
     number: "04",
+    slug: "business-strategic-advisory",
     name: "Business & strategic advisory",
     description:
       "Feasibility studies, business planning, organisational development, and SME advisory.",
+    detail:
+      "We help enterprises and institutions assess opportunities, make informed strategic choices, and strengthen the systems needed to act on them. Advice is grounded in research and tailored to the organisation’s operating context, capacity, and objectives.",
+    capabilities: [
+      "Market, operational, and financial feasibility studies",
+      "Business plans and organisational strategies",
+      "SME and enterprise-development advisory",
+      "Governance, operating-model, and capacity reviews",
+    ],
     icon: "briefcase",
   },
   {
     number: "05",
+    slug: "project-management-implementation",
     name: "Project management",
     description:
       "Programme design, delivery support, monitoring, evaluation, learning, and reporting.",
+    detail:
+      "From early design through implementation and close-out, we help teams organise work around clear objectives, responsibilities, and evidence of progress. Monitoring and learning are used to support accountability and inform adjustments during delivery.",
+    capabilities: [
+      "Project and programme design, work planning, and coordination",
+      "Implementation support and delivery tracking",
+      "Monitoring, evaluation, and learning frameworks",
+      "Progress reporting, review, and adaptive management",
+    ],
     icon: "route",
   },
   {
     number: "06",
+    slug: "agribusiness-value-chain-development",
     name: "Agribusiness & value chains",
     description:
       "Climate-smart agriculture, farmer organisations, pastoral economies, and market linkages.",
+    detail:
+      "We examine how producers, service providers, aggregators, and markets connect, with attention to the realities of dryland and climate-affected livelihoods. The aim is to identify feasible improvements in productivity, resilience, coordination, and access to markets.",
+    capabilities: [
+      "Agricultural, livestock, and pastoral value-chain analysis",
+      "Climate-smart production and livelihood assessments",
+      "Farmer-group and producer-organisation strengthening",
+      "Market-linkage, service-access, and feasibility studies",
+    ],
     icon: "sprout",
   },
   {
     number: "07",
+    slug: "research-policy-institutional-development",
     name: "Research, policy & institutions",
     description:
       "Evidence, policy analysis, institutional strengthening, and socioeconomic assessments.",
+    detail:
+      "We design research and assessments that bring together stakeholder perspectives, field evidence, and sound analysis. Findings are translated into useful recommendations for programme decisions, policy development, and stronger institutional practice.",
+    capabilities: [
+      "Qualitative, quantitative, and mixed-methods research",
+      "Baseline, endline, needs, and socioeconomic assessments",
+      "Policy analysis and evidence-based recommendations",
+      "Institutional reviews and capacity-strengthening support",
+    ],
     icon: "chart",
+  },
+  {
+    number: "08",
+    slug: "digital-transformation-ict-solutions",
+    name: "Digital transformation & ICT solutions",
+    description:
+      "Digital strategy, ICT advisory, and practical technology solutions that strengthen services and organisations.",
+    detail:
+      "We help organisations understand where digital tools and improved information systems can support their work. Support can span business analysis, requirements, process improvement, and implementation planning, with attention to user needs and operational realities.",
+    capabilities: [
+      "Digital-readiness reviews and transformation planning",
+      "Business analysis, requirements, and process mapping",
+      "ICT systems and digital-service advisory",
+      "Data use and technology options for service delivery",
+    ],
+    icon: "laptop",
+  },
+  {
+    number: "09",
+    slug: "siyb-training-business-development",
+    name: "SIYB training & business development services",
+    description:
+      "Entrepreneurship training and business development support that help enterprises strengthen their foundations and grow.",
+    detail:
+      "We support entrepreneurs and small businesses to build practical skills for starting, managing, and developing an enterprise. Training and follow-on business-development support can be adapted to participant needs, business maturity, and local market conditions.",
+    capabilities: [
+      "Start and Improve Your Business (SIYB) training",
+      "Business planning, record-keeping, and management skills",
+      "Enterprise needs assessment and business coaching",
+      "Business-development services and market-readiness support",
+    ],
+    icon: "graduation",
+  },
+  {
+    number: "10",
+    slug: "procurement-tendering-contract-support",
+    name: "Procurement, tendering & contract support",
+    description:
+      "Practical guidance across procurement processes, tender preparation, and contract administration.",
+    detail:
+      "We help organisations prepare for procurement opportunities and manage tender and contract processes in a clear, organised way. Support is tailored to the assignment and focuses on documentation, coordination, and understanding applicable requirements.",
+    capabilities: [
+      "Procurement planning and process documentation",
+      "Tender-readiness reviews and submission coordination",
+      "Bid and proposal preparation support",
+      "Contract tracking, administration, and compliance checks",
+    ],
+    icon: "clipboard",
+  },
+  {
+    number: "11",
+    slug: "trade-facilitation-customs-advisory",
+    name: "Trade facilitation & customs advisory",
+    description:
+      "Trade and customs guidance to help organisations navigate requirements, procedures, and cross-border movement of goods.",
+    detail:
+      "We help businesses and institutions navigate trade procedures and customs-related requirements that affect cross-border transactions. Advisory can clarify process steps, documentation needs, and coordination points, helping teams identify practical ways to improve readiness and reduce avoidable delays.",
+    capabilities: [
+      "Customs-process and trade-requirement guidance",
+      "Trade documentation and transaction-readiness support",
+      "Cross-border process and stakeholder coordination",
+      "Trade-facilitation reviews and practical improvement options",
+    ],
+    icon: "ship",
   },
 ] as const;
 

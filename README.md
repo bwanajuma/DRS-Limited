@@ -19,3 +19,9 @@ npm run build
 
 The prerendered static website is generated in `.output/public`. Upload the contents
 of that directory to the hosting provider's document root.
+
+To preview the production build locally, run:
+
+```sh
+npm run preview
+```

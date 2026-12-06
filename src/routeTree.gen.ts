@@ -14,9 +14,12 @@ import { Route as AboutRouteImport } from './routes/about'
 import { Route as BlogRouteImport } from './routes/blog'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as ProjectsRouteImport } from './routes/projects'
-import { Route as TeamRouteImport } from './routes/team'
 import { Route as TestimonialsRouteImport } from './routes/testimonials'
+import { Route as AboutApproachRouteImport } from './routes/about/approach'
+import { Route as AboutTeamRouteImport } from './routes/about/team'
+import { Route as AboutValuesRouteImport } from './routes/about/values'
 import { Route as BlogSlugRouteImport } from './routes/blog.$slug'
+import { Route as ServicesSlugRouteImport } from './routes/services/$slug'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -43,52 +46,76 @@ const ProjectsRoute = ProjectsRouteImport.update({
   path: '/projects',
   getParentRoute: () => rootRouteImport,
 } as any)
-const TeamRoute = TeamRouteImport.update({
-  id: '/team',
-  path: '/team',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const TestimonialsRoute = TestimonialsRouteImport.update({
   id: '/testimonials',
   path: '/testimonials',
   getParentRoute: () => rootRouteImport,
+} as any)
+const AboutApproachRoute = AboutApproachRouteImport.update({
+  id: '/approach',
+  path: '/approach',
+  getParentRoute: () => AboutRoute,
+} as any)
+const AboutTeamRoute = AboutTeamRouteImport.update({
+  id: '/team',
+  path: '/team',
+  getParentRoute: () => AboutRoute,
+} as any)
+const AboutValuesRoute = AboutValuesRouteImport.update({
+  id: '/values',
+  path: '/values',
+  getParentRoute: () => AboutRoute,
 } as any)
 const BlogSlugRoute = BlogSlugRouteImport.update({
   id: '/$slug',
   path: '/$slug',
   getParentRoute: () => BlogRoute,
 } as any)
+const ServicesSlugRoute = ServicesSlugRouteImport.update({
+  id: '/services/$slug',
+  path: '/services/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
-  '/about': typeof AboutRoute
+  '/about': typeof AboutRouteWithChildren
   '/blog': typeof BlogRouteWithChildren
   '/contact': typeof ContactRoute
   '/projects': typeof ProjectsRoute
-  '/team': typeof TeamRoute
   '/testimonials': typeof TestimonialsRoute
+  '/about/approach': typeof AboutApproachRoute
+  '/about/team': typeof AboutTeamRoute
+  '/about/values': typeof AboutValuesRoute
   '/blog/$slug': typeof BlogSlugRoute
+  '/services/$slug': typeof ServicesSlugRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
-  '/about': typeof AboutRoute
+  '/about': typeof AboutRouteWithChildren
   '/blog': typeof BlogRouteWithChildren
   '/contact': typeof ContactRoute
   '/projects': typeof ProjectsRoute
-  '/team': typeof TeamRoute
   '/testimonials': typeof TestimonialsRoute
+  '/about/approach': typeof AboutApproachRoute
+  '/about/team': typeof AboutTeamRoute
+  '/about/values': typeof AboutValuesRoute
   '/blog/$slug': typeof BlogSlugRoute
+  '/services/$slug': typeof ServicesSlugRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
-  '/about': typeof AboutRoute
+  '/about': typeof AboutRouteWithChildren
   '/blog': typeof BlogRouteWithChildren
   '/contact': typeof ContactRoute
   '/projects': typeof ProjectsRoute
-  '/team': typeof TeamRoute
   '/testimonials': typeof TestimonialsRoute
+  '/about/approach': typeof AboutApproachRoute
+  '/about/team': typeof AboutTeamRoute
+  '/about/values': typeof AboutValuesRoute
   '/blog/$slug': typeof BlogSlugRoute
+  '/services/$slug': typeof ServicesSlugRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -98,9 +125,12 @@ export interface FileRouteTypes {
     | '/blog'
     | '/contact'
     | '/projects'
-    | '/team'
     | '/testimonials'
+    | '/about/approach'
+    | '/about/team'
+    | '/about/values'
     | '/blog/$slug'
+    | '/services/$slug'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -108,9 +138,12 @@ export interface FileRouteTypes {
     | '/blog'
     | '/contact'
     | '/projects'
-    | '/team'
     | '/testimonials'
+    | '/about/approach'
+    | '/about/team'
+    | '/about/values'
     | '/blog/$slug'
+    | '/services/$slug'
   id:
     | '__root__'
     | '/'
@@ -118,19 +151,22 @@ export interface FileRouteTypes {
     | '/blog'
     | '/contact'
     | '/projects'
-    | '/team'
     | '/testimonials'
+    | '/about/approach'
+    | '/about/team'
+    | '/about/values'
     | '/blog/$slug'
+    | '/services/$slug'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
-  AboutRoute: typeof AboutRoute
+  AboutRoute: typeof AboutRouteWithChildren
   BlogRoute: typeof BlogRouteWithChildren
   ContactRoute: typeof ContactRoute
   ProjectsRoute: typeof ProjectsRoute
-  TeamRoute: typeof TeamRoute
   TestimonialsRoute: typeof TestimonialsRoute
+  ServicesSlugRoute: typeof ServicesSlugRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -170,19 +206,33 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ProjectsRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/team': {
-      id: '/team'
-      path: '/team'
-      fullPath: '/team'
-      preLoaderRoute: typeof TeamRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/testimonials': {
       id: '/testimonials'
       path: '/testimonials'
       fullPath: '/testimonials'
       preLoaderRoute: typeof TestimonialsRouteImport
       parentRoute: typeof rootRouteImport
+    }
+    '/about/approach': {
+      id: '/about/approach'
+      path: '/approach'
+      fullPath: '/about/approach'
+      preLoaderRoute: typeof AboutApproachRouteImport
+      parentRoute: typeof AboutRoute
+    }
+    '/about/team': {
+      id: '/about/team'
+      path: '/team'
+      fullPath: '/about/team'
+      preLoaderRoute: typeof AboutTeamRouteImport
+      parentRoute: typeof AboutRoute
+    }
+    '/about/values': {
+      id: '/about/values'
+      path: '/values'
+      fullPath: '/about/values'
+      preLoaderRoute: typeof AboutValuesRouteImport
+      parentRoute: typeof AboutRoute
     }
     '/blog/$slug': {
       id: '/blog/$slug'
@@ -191,8 +241,29 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof BlogSlugRouteImport
       parentRoute: typeof BlogRoute
     }
+    '/services/$slug': {
+      id: '/services/$slug'
+      path: '/services/$slug'
+      fullPath: '/services/$slug'
+      preLoaderRoute: typeof ServicesSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
+
+interface AboutRouteChildren {
+  AboutApproachRoute: typeof AboutApproachRoute
+  AboutTeamRoute: typeof AboutTeamRoute
+  AboutValuesRoute: typeof AboutValuesRoute
+}
+
+const AboutRouteChildren: AboutRouteChildren = {
+  AboutApproachRoute: AboutApproachRoute,
+  AboutTeamRoute: AboutTeamRoute,
+  AboutValuesRoute: AboutValuesRoute,
+}
+
+const AboutRouteWithChildren = AboutRoute._addFileChildren(AboutRouteChildren)
 
 interface BlogRouteChildren {
   BlogSlugRoute: typeof BlogSlugRoute
@@ -206,12 +277,12 @@ const BlogRouteWithChildren = BlogRoute._addFileChildren(BlogRouteChildren)
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
-  AboutRoute: AboutRoute,
+  AboutRoute: AboutRouteWithChildren,
   BlogRoute: BlogRouteWithChildren,
   ContactRoute: ContactRoute,
   ProjectsRoute: ProjectsRoute,
-  TeamRoute: TeamRoute,
   TestimonialsRoute: TestimonialsRoute,
+  ServicesSlugRoute: ServicesSlugRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

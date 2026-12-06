@@ -17,7 +17,9 @@ export default defineConfig({
     pages: [
       { path: "/" },
       { path: "/about" },
-      { path: "/team" },
+      { path: "/about/team" },
+      { path: "/about/values" },
+      { path: "/about/approach" },
       { path: "/projects" },
       { path: "/testimonials" },
       { path: "/contact" },

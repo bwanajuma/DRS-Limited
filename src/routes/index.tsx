@@ -5,12 +5,16 @@ import {
   ArrowLeft,
   ArrowUpRight,
   BarChart3,
+  ClipboardList,
   Pause,
   Play,
   Briefcase,
+  GraduationCap,
+  Laptop,
   Leaf,
   Network,
   Route as RouteIcon,
+  Ship,
   Sprout,
   Sun,
   type LucideIcon,
@@ -42,6 +46,10 @@ const serviceIcons = {
   route: RouteIcon,
   sprout: Sprout,
   chart: BarChart3,
+  laptop: Laptop,
+  graduation: GraduationCap,
+  clipboard: ClipboardList,
+  ship: Ship,
 } satisfies Record<(typeof services)[number]["icon"], LucideIcon>;
 
 const heroSlides = [
@@ -86,11 +94,54 @@ const heroSlides = [
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: `${company.name} | ${company.tagline}` },
+      {
+        title: "Climate Resilience & Development Consulting in Kenya | DRS",
+      },
       {
         name: "description",
         content:
-          "DRS works with communities, businesses, and institutions to build resilient systems and sustainable development across Kenya and East Africa.",
+          "Kenyan advisory firm supporting climate resilience, sustainability, trade, agribusiness, and research across Kenya and East Africa.",
+      },
+      {
+        property: "og:title",
+        content: "Climate Resilience & Development Consulting in Kenya | DRS",
+      },
+      {
+        property: "og:description",
+        content:
+          "Kenyan advisory firm supporting climate resilience, sustainability, trade, agribusiness, and research across Kenya and East Africa.",
+      },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+      {
+        name: "twitter:title",
+        content: "Climate Resilience & Development Consulting in Kenya | DRS",
+      },
+      {
+        name: "twitter:description",
+        content:
+          "Kenyan advisory firm supporting climate resilience, sustainability, trade, agribusiness, and research across Kenya and East Africa.",
+      },
+    ],
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "Organization",
+          name: company.name,
+          description:
+            "A Kenyan advisory and development firm working across climate resilience, environmental sustainability, trade, agribusiness, research, and strategic advisory.",
+          email: company.email,
+          telephone: company.telephone,
+          address: {
+            "@type": "PostalAddress",
+            streetAddress: company.address,
+            addressCountry: "KE",
+          },
+          areaServed: ["Kenya", "East Africa"],
+          knowsAbout: services.map((service) => service.name),
+        }),
       },
     ],
   }),
@@ -159,7 +210,7 @@ function Index() {
             </div>
             <div className="mt-10 flex flex-wrap gap-x-8 gap-y-4 border-t border-line pt-6">
               {[
-                { value: 7, label: "Areas of expertise" },
+                { value: services.length, label: "Areas of expertise" },
                 { value: 6, label: "Selected engagements" },
                 { value: 11, label: "Specialist team members" },
               ].map((item) => (
@@ -218,6 +269,40 @@ function Index() {
           </div>
         </section>
 
+        <section className="mx-auto max-w-7xl px-5 py-14 sm:px-8 sm:py-18 lg:px-12 lg:py-20">
+          <SectionHeading
+            eyebrow="Who we work alongside"
+            title="Different perspectives. Shared goals."
+          />
+          <div className="grid gap-5 md:grid-cols-3">
+            {[
+              {
+                title: "Communities and local groups",
+                description:
+                  "We listen to local priorities and bring community knowledge into resilience planning, research, and programme delivery.",
+              },
+              {
+                title: "Businesses and producers",
+                description:
+                  "We support enterprise development, stronger value chains, trade connections, and practical responses to changing markets.",
+              },
+              {
+                title: "Institutions and partners",
+                description:
+                  "We provide evidence, strategic advice, and implementation support to help organisations plan, learn, and deliver effectively.",
+              },
+            ].map((audience, index) => (
+              <article key={audience.title} className="border border-line bg-background p-6 sm:p-7">
+                <span className="font-mono text-xs text-brand-orange">0{index + 1}</span>
+                <h3 className="type-display mt-5 text-2xl leading-snug text-brand-navy">
+                  {audience.title}
+                </h3>
+                <p className="mt-3 text-sm leading-6 text-ink-soft">{audience.description}</p>
+              </article>
+            ))}
+          </div>
+        </section>
+
         <section
           id="services"
           className="mx-auto max-w-7xl px-5 py-16 sm:px-8 sm:py-20 lg:px-12 lg:py-24"
@@ -230,16 +315,27 @@ function Index() {
             {services.map((service) => {
               const Icon = serviceIcons[service.icon];
               return (
-                <article key={service.number} className="bg-background p-6 sm:p-7">
+                <Link
+                  key={service.number}
+                  to="/services/$slug"
+                  params={{ slug: service.slug }}
+                  className="group bg-background p-6 transition-colors hover:bg-paper-soft sm:p-7"
+                >
                   <div className="flex items-start justify-between">
                     <span className="grid size-11 place-items-center bg-paper-soft text-brand-blue">
                       <Icon aria-hidden="true" className="size-5" />
                     </span>
-                    <span className="font-mono text-xs text-ink-soft">{service.number}</span>
+                    <span className="flex items-center gap-2 font-mono text-xs text-ink-soft">
+                      {service.number}
+                      <ArrowRight
+                        aria-hidden="true"
+                        className="size-4 text-brand-blue opacity-0 transition-opacity group-hover:opacity-100"
+                      />
+                    </span>
                   </div>
                   <h3 className="mt-6 text-lg font-semibold text-brand-navy">{service.name}</h3>
                   <p className="mt-2 text-sm leading-6 text-ink-soft">{service.description}</p>
-                </article>
+                </Link>
               );
             })}
           </div>
@@ -275,6 +371,41 @@ function Index() {
                 </article>
               ))}
             </div>
+          </div>
+        </section>
+
+        <section className="bg-paper-soft">
+          <div className="mx-auto max-w-7xl px-5 py-16 sm:px-8 sm:py-20 lg:px-12 lg:py-24">
+            <SectionHeading
+              eyebrow="Our people"
+              title="Meet the people behind our work."
+              action={{ label: "Meet the full team", to: "/about/team" }}
+            />
+            <div className="grid gap-5 md:grid-cols-3">
+              {team.slice(0, 3).map((member) => (
+                <article key={member.initials} className="border border-line bg-background p-6">
+                  <div className="flex items-start gap-4">
+                    <span className="grid size-12 shrink-0 place-items-center rounded-full bg-paper-soft font-mono text-sm text-brand-blue">
+                      {member.initials}
+                    </span>
+                    <div>
+                      <h3 className="font-semibold text-brand-navy">{member.name}</h3>
+                      <p className="mt-1 text-sm font-medium text-brand-blue">{member.role}</p>
+                    </div>
+                  </div>
+                  <p className="mt-5 text-xs font-semibold uppercase tracking-wide text-brand-green-dark">
+                    {member.focus}
+                  </p>
+                  <p className="mt-3 text-sm leading-6 text-ink-soft">{member.summary}</p>
+                </article>
+              ))}
+            </div>
+            <Link
+              to="/about/team"
+              className="mt-7 inline-flex items-center gap-2 text-sm font-semibold text-brand-blue hover:text-brand-navy"
+            >
+              Explore our team <ArrowRight aria-hidden="true" className="size-4" />
+            </Link>
           </div>
         </section>
 
